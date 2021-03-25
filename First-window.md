@@ -11,11 +11,11 @@ func main() {
 	ggl.NWindow(nil)
 }
 ```
-There you can see minimal example of creating a window. This by itself does nothing interesting window will appear for a moment and disappear, though two other things can happen. In first case nothing happens and program terminates (I will explain later). Second option is that program will not even compile, that means you failed to setup your environment correctly so go [here](https://github.com/jakubDoka/mlok/wiki/Set-up-the-environment) first or if that does not help, open the issue. 
+There you can see minimal example of creating a window. This by itself does nothing interesting. Window will appear for a moment and disappear, though two other things can happen. In first case nothing happens and program terminates (I will explain later). Second option is that program will not even compile, that means you failed to setup your environment correctly so go [here](https://github.com/jakubDoka/mlok/wiki/Set-up-the-environment) first or if that does not help, open the issue. 
 
 # Use 
 
-Let’s actually do something useful with window instance, though in order to do it we have to do something extra. 
+Let’s actually do something useful with window instance, lets first store window in a variable. 
 
 ```go
 
@@ -29,7 +29,7 @@ if err != nil {
 // will continue
 
 ```
-This may explain why nothing happened when you ran the program before. Window creation can fail, and it will if your machine is too deprecated to run opengl3.3. At this point your choices are very narrow as you can only buy a new computer. Hopefully no error happened and we can move on.  
+This may explain why nothing happened when you ran the program. Window creation can fail, and it will if your machine is too deprecated to run opengl3.3. At this point your choices are very narrow as you can only buy a new computer (or graphic card). Hopefully, no error happened and we can move on.  
 
 ```go
 
@@ -83,7 +83,7 @@ import (
 	}
 ```
 
-Hope you stared enough at seemingly random colours, let’s move on. Window now looks beautiful and all but we have to be able to do more with it, so let’s use the `WindowConfig`. We previously passed the nil to window constructor, that means it will use default config but now we want more customization. 
+Hope you stared enough at seemingly random colours. Window now looks beautiful and all but we have to be able to do more with it, so let’s use the `WindowConfig`. We previously passed the nil to window constructor, that means it will use default config but now we want more customization. 
 
 ```go
 package main
@@ -123,4 +123,4 @@ func main() {
 	}
 }
 ```
-And that about it, I don’t have more in store for you for now, you can move on to next [one](). 
+And that about it, I don’t have more in store for you for now, you can move on to next [one](https://github.com/jakubDoka/mlok/wiki/First-sprite). 
