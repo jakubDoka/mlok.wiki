@@ -24,7 +24,7 @@ Code just sets up the window, i also highlighted where we will insert new code. 
 
 # Batching
 
-Batching is lightweight and efficient way of drawing huge amounts of objects. Why is so slow without it? Well, communication between GPU and CPU is not the fastest one. GPU is optimized to work with great amounts of data in big chunks thus first collecting data and then rendering is worthwhile method. Mlok offers simple and fast batching that keeps allocations and copying at minimum when correctly used. So, let’s create a batch, or more precisely declare it as no initialization is needed for batch to work. Lets make a classic opengl triangle.
+Batching is lightweight and efficient way of drawing huge amounts of objects. Why is so slow without it? Well, communication between GPU and CPU is not the fastest one. GPU is optimized to work with great amounts of data in big chunks thus first collecting data and then rendering is worthwhile method. Mlok offers simple and fast batching that keeps allocations and copying at minimum when correctly used. So, let’s create a batch, or more precisely declare it as no initialization is needed for batch to work. We will make a classic opengl triangle.
 
 ```go
 package main
@@ -85,8 +85,8 @@ func main() {
 	var batch ggl.Batch
 
         
-	sprite := ggl.NSprite(mat.A(0, 0, 100, 100)) // creating sprite with some arbitrary frame
-	sprite.SetIntensity(0) // there is not exture but we want to see it
+	sprite := ggl.NSprite(mat.A(0, 0, 100, 100))
+	sprite.SetIntensity(0)
         sprite.Update(mat.IM, rgba.AirForceBlueRaf)
 
 	for !win.ShouldClose() {
@@ -101,11 +101,11 @@ func main() {
 
 Now we are doing lot more stuff so let's go over it.
 
-First, we create the sprite. We pass the AABB (Axis Aligned Bounding Box) to it that determinates sprite frame. Secondly, we set the intensity to 0. if we don’t do so, sprite will get displayed as black square, and we want to see it on screen. Lastly, we set the colour of sprite, by which texture will get pre-multiplied. Then in loop we draw sprite to batch and then batch to window. I will talk about first argument later.
+First, we create the sprite. We pass the AABB (Axis Aligned Bounding Box) that determinates sprite frame. Secondly, we set the intensity to 0. if we don’t do so, sprite will get displayed as black square, and we want to see it on screen. Lastly, we set the colour of sprite, by which texture will get pre-multiplied. Then in loop we draw sprite to batch and then batch to window. I will talk about first argument later.
 
 ![square](https://user-images.githubusercontent.com/60517552/112526684-80cbf280-8da2-11eb-980b-66751b83fc6a.png)
 
-Very well, now we have boring square instead of colorfull triangle, we also have bug though. Can you find it? Lets do some "profilling". Lets change the code a little.
+Very well, now we have boring square instead of colorfull triangle, we also have bug though. Can you find it? Lets do some "profilling" and change the code a little.
 
 ```go
 package main
@@ -161,7 +161,7 @@ fps: 93
 fps: 83
 fps: 83
 ```
-Seems like fps is decreasing over time, and why is that? Wellm that’s simple. We are leaking a memory in a way. Drawing to batch but not clearing it at any point so vertex slice increases to infinity (it would). Let’s fix this, our app cannot crash after few minutes of running, not mentioning what will happen before that. Try to add `batch.Clear()` on place where you think it will fix the issue and we will move on to textures.
+Seems like fps is decreasing over time. Why is that? Well that’s simple. We are leaking a memory in a way. Drawing to batch but not clearing it at any point makes vertex slice increases to infinity (not really). Let’s fix this, our app cannot crash after few minutes of running, not mentioning what will have happened before that. Try to add `batch.Clear()` on place where you think it will fix the issue and we will move on to textures.
 
 # Textures
 
@@ -227,6 +227,8 @@ func main() {
 }
 ```
 
-That’s a lot of new code, but if you look at it closely, its reasonable. 
+That’s a lot of new code, but if you look at it closely, its reasonable (or maybe it isn't). 
 
-First, we load texture from disk and send it to opengl in one step.  Next, we pass the handle to batch. Then we create sprite that fits sprite frame exactly. In the game loop we use draw method that glues Update of triangles and fetching together. Library uses matrix for transformation, but you don’t have to know how matrix works as all you have to pass is position, scale and rotation. Simple enough. Last thing is colour where only alpha channel changes. Then we clear the window, and draw the batch, clear, update, done.  
+First, we load texture from disk and send it to opengl in one step. Next, we pass the texture pointer to batch. Then we create sprite that fits texture frame exactly. In the game loop we use draw method that glues Update of triangles and fetching together. Library uses matrix for transformation, but you don’t have to know how matrix works as all you have to pass is position, scale and rotation. Simple enough. Last thing is colour where only alpha channel changes. Then we clear the window, and draw the batch, clear, update, done. 
+
+Next tutorial comming soon. 
