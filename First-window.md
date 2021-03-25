@@ -1,0 +1,1 @@
+In this footer we I will walk you through creating and maintaining the window, first we will just create the window and then discuss all options it offers. So, let’s get right into it. 
