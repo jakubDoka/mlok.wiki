@@ -89,7 +89,7 @@ And rerun.
 
 ![Big as hell](https://user-images.githubusercontent.com/60517552/112608729-f5db0e80-8e1a-11eb-8d0e-baaa022b76cb.png)
 
-This indeed resembles the html and css, with the difference that this is goml and goss, interpreted by pure go. You can check out this [README](https://github.com/jakubDoka/goml#goml) for more info about the "languages". 
+This indeed resembles the html and css, though they are interpreted by pure go and also have own names, `goml` and `goss`. You can check out this [README](https://github.com/jakubDoka/goml#goml) for more info about the "languages". 
 
 As you can see div is an element, each element can have properties and the content. In this case content is the text and property is the style. Setting style property is one of the ways how to change the appearance of element. `text_scale` applies on text as every text element inherits `text_scale` from parent element. Margin applies on `div` directly, it makes our text centred as fill will take all free space available. There is also multiple ways how you can define margin property.  
 
