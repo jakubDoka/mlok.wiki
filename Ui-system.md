@@ -18,7 +18,7 @@ func main() {
 
 # Scene and processor
 
-As everything in mlok, ui system is also modular. `ui.Scene` consists of elements. Every scene has the root element. Each element has its children and so on. Object that handles the scene rendering is a `ui.Processor`. Simply put, processor stores some reusable slices needed when rendering and resizing ui elements. You can set scene, processor is using, and transition will be instant. Let’s demonstrate. 
+As everything in mlok, ui system is also modular. `ui.Scene` consists of elements. Every scene has the root element. Each element has its children and so on. Object that handles the scene rendering is a `ui.Processor`. Simply put, processor stores some reusable slices needed when rendering and resizing ui elements. You can set scene and transition will be instant. Let’s demonstrate. 
 
 ```go
 package main
