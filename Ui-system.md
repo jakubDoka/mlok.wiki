@@ -235,4 +235,4 @@ func main() {
 
 Try pressing a button, content of fields should get logged into console.
 
-There is a LOT more we can do and a recommend you to explore the source code of ui package, as i did not mention a lot of features. 
+There is a LOT more we can do and a recommend you to explore the source code of ui package, as i did not mention several things. 
