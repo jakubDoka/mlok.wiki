@@ -120,13 +120,13 @@ Bad news are that huge portion of ui features is not documented well. There is l
 
 ![step one](https://user-images.githubusercontent.com/60517552/112615486-d647e400-8e22-11eb-836b-6b32471f5e1d.png)
 
-Nice start we have some text in a frame, colours also play together well. Notice that we defined custom colour, you can also specify alpha channel or only alpha channel. Previously we used predefined colour, ui uses colours from rgba package so you can check that out when looking for some colours. Now let’s dal with the user input, we have predefined elements for that, button and area. (we will get really fency now)
+Nice start! We have some text in a frame, colours also play together well. Notice that we defined custom colour, you can also specify alpha channel or only alpha channel. Previously we used predefined colour, ui uses colours from rgba package so you can check that out when looking for some constants. Now let’s deal with the user input. We have predefined elements for that, button and area. (we will get really fency now)
 
 ```
 <#> 
     this is a prefab, you define it by pitting ! before name and slash, 
     you can then also add template arguments between {} that can be then 
-    substituted by prefab atributes upon declaration
+    substituted by prefab atributes upon creation
 <#>
 <!field>
     <div style="
